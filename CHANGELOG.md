@@ -1,5 +1,20 @@
 # Registro de cambios
 
+## 3.2 · 30 de noviembre de 2026
+
+Cambios tras una cuarta revisión externa.
+
+- Se publica el EBITDA: 413.019,42 € de enero a julio de 2026. Es el resultado de explotación más la amortización del
+  inmovilizado, como recomiendan las directrices de la Autoridad Europea de Valores y Mercados. Lo da la orden de
+  estados y lo comprueba al céntimo una consulta SQL aparte, también en los años que no se publican. Aparece en la
+  vista de Dirección de la web y de Power BI, en el informe de estados financieros y en la portada, que `comprobar.py`
+  vigila.
+- Las dos definiciones que impedían publicarlo solo diferían en 2024 y 2025, por un deterioro de créditos comerciales.
+  En 2026 no hay deterioros.
+- La portada separa lo que encuentra el análisis (reserva legal, numeración, impuesto, existencias) de los límites del
+  dato generado para el proyecto. El informe 07 dice cuál de sus puntos es un rasgo de ese dato.
+- La imagen de la vista de Dirección se ha rehecho con la cifra nueva.
+
 ## 3.1 · 24 de noviembre de 2026
 
 - El informe 07 publica una cuenta de resultados de gestión con el Impuesto sobre Sociedades estimado al 23 %: el
