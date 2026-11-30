@@ -23,7 +23,7 @@ impuesto sobre beneficios, así que el resultado es antes y después de impuesto
 **Cuándo engaña.** Son siete meses: no es el resultado de un año. La mayor parte del gasto está en las compras, que se
 cuentan en [Rentabilidad y márgenes](02_rentabilidad_y_margenes.md).
 
-## Antes de amortizaciones, intereses e impuestos, la operación dejó 413.019,42 €
+## El EBITDA de enero a julio fue de 413.019,42 €
 
 **Pregunta.** ¿Cuánto genera la actividad antes de amortizar el inmovilizado y de pagar la financiación?
 
