@@ -6,6 +6,10 @@ Los que más pesan son cuatro. Junio y julio aportan el 79,20 % del resultado co
 del año. Falta el Impuesto sobre Sociedades, que restaría unos 93.500 € al resultado de los siete meses. El puente del
 presupuesto atribuía la desviación a las partidas equivocadas. Las existencias no se recuentan a mitad de año.
 
+De esos cuatro, uno es un rasgo de la contabilidad generada para el proyecto y no un error que se encontraría en una
+empresa real: el volumen de junio y julio. Los otros tres son hallazgos del análisis, lo que un controller señalaría al
+revisar estos libros.
+
 La versión 3.0 corrige tres puntos en el propio repositorio. El puente del presupuesto compara ahora cada cuenta con su
 presupuesto. Power BI da el margen en puntos. Además, tiene un modelo con tabla de hechos y tabla de fechas. Las
 secciones de esos puntos cuentan lo que se midió y lo que cambió.

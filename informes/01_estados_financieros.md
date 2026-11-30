@@ -23,6 +23,30 @@ impuesto sobre beneficios, así que el resultado es antes y después de impuesto
 **Cuándo engaña.** Son siete meses: no es el resultado de un año. La mayor parte del gasto está en las compras, que se
 cuentan en [Rentabilidad y márgenes](02_rentabilidad_y_margenes.md).
 
+## Antes de amortizaciones, intereses e impuestos, la operación dejó 413.019,42 €
+
+**Pregunta.** ¿Cuánto genera la actividad antes de amortizar el inmovilizado y de pagar la financiación?
+
+**Cómo se calcula.** El EBITDA no es una magnitud del plan general de contabilidad, así que su definición se escribe y
+no cambia sin decirlo. Aquí es el resultado de explotación (A.1 del modelo de cuenta de pérdidas y ganancias) más la
+amortización del inmovilizado (68), como recomiendan las directrices de la Autoridad Europea de Valores y Mercados
+sobre medidas alternativas del rendimiento (ESMA/2015/1415). Deja fuera el resultado financiero y el impuesto sobre
+beneficios. Los deterioros de créditos comerciales se quedan dentro, porque son de explotación.
+
+| Periodo | Resultado de explotación (€) | Amortización (€) | EBITDA (€) |
+|---|---:|---:|---:|
+| 2026, enero a julio | 407.769,42 | 5.250,00 | 413.019,42 |
+
+El resultado de explotación supera en 1.062,14 € al resultado antes de impuestos: son los gastos financieros del
+periodo.
+
+**Segunda vía.** Una consulta sobre el diario suma los grupos 6 y 7 sin el resultado financiero ni el impuesto y
+devuelve la amortización. Da la cifra al céntimo, igual que en los años de 2023 a 2025, que no se publican.
+
+**Cuándo engaña.** Son siete meses. Junio y julio pesan tanto en las ventas como en el resultado. Las existencias no se
+han recontado a 31 de julio. El EBITDA hereda las dos cosas. Tampoco descuenta el Impuesto sobre Sociedades, que el
+diario no registra.
+
 ## La operación dejó 426.700,24 € de caja libre en siete meses
 
 **Pregunta.** ¿Cuánto dinero genera la actividad, cuánto se va en inversiones y cuánto en devolver deuda?
@@ -86,8 +110,5 @@ bien empleado. Los ratios de liquidez y solvencia están en
 
 - **Los ejercicios de 2023 a 2025.** Salen de un dato generado en el que las compras no siguen a las ventas: sus
   márgenes no son los de una pyme real. Los controles del exportador los siguen comprobando, pero no se publican.
-- **El EBITDA.** Dos cálculos de la casa lo definen distinto y dan cifras distintas. Uno suma al resultado de
-  explotación solo la amortización; el otro suma los ajustes del estado de flujos. Hasta fijar una definición, no se
-  publica.
 
 Ficheros: `datos/d_ventas_resultado.csv`, `datos/d_flujos.csv` y `datos/d_balance_masas.csv`.

@@ -7,7 +7,8 @@ accounting. Almost every figure is checked against an independent second calcula
 company, TechAcces SL, is fictional: its books were generated for the project.
 
 **Result:** from January to July 2026 the company sold €1,834,612.84 and earned €406,707.28 before tax, which is
-€70,085.60 less than budgeted. Almost all of the gap comes from €73,690.68 of spending that had no budget.
+€70,085.60 less than budgeted. Almost all of the gap comes from €73,690.68 of spending that had no budget. Before
+depreciation, interest and tax, operations produced €413,019.42 of EBITDA.
 
 **Tools:** SQL (MySQL), Python, Power BI (DAX and Power Query), HTML and JavaScript.
 
@@ -27,14 +28,11 @@ The dashboards and the reports are written in Spanish.
 
 | View | Question it answers | What it shows |
 |---|---|---|
-| Management | How is the company doing? | sales, result, gross margin and free cash flow from January to July and their month-by-month trend, and the Pareto of customers and suppliers; in Power BI, also the balance sheet at 31 July |
+| Management | How is the company doing? | sales, result, EBITDA, gross margin and free cash flow from January to July and their month-by-month trend, and the Pareto of customers and suppliers; in Power BI, also the balance sheet at 31 July |
 | Controller | Where does it deviate from the budget? | variance bridge by budget line, cost by cost centre and degree of target achievement |
 | Accounting | Is the general ledger well kept? | twenty checks on the ledger, with what each one detects |
 
-At 31/07/2026, nine of the twenty checks flag issues that need manual review, among them the unfunded legal reserve
-and 2,273 unused journal entry numbers.
-
-![Management view: sales, result, gross margin and free cash flow from January to July 2026, and the customer and supplier Paretos](assets/direccion.png)
+![Management view: sales, result, EBITDA, gross margin and free cash flow from January to July 2026, and the customer and supplier Paretos](assets/direccion.png)
 
 ![Controller view: target achievement and the bridge from budgeted to actual result](assets/controller.png)
 
@@ -98,19 +96,32 @@ The code of each measure, with the figure it gives and the errors that were fixe
 | [`comprobar.py`](comprobar.py), [`test_comprobar.py`](test_comprobar.py) | the checks GitHub runs on every change, and their tests |
 | [`assets/`](assets/) | the images of the three views |
 
+## What the analysis finds
+
+These are findings about these books: what a controller or an auditor would flag when reviewing them. At 31/07/2026,
+nine of the twenty ledger checks flag issues that need manual review:
+
+- the legal reserve is unfunded;
+- there are 2,273 unused journal entry numbers;
+- corporate income tax has never been recorded, so the result is before tax;
+- inventory is only counted at year end, so the seven-month gross margin assumes the stock has not changed.
+
+The report [Lo que los datos no sostienen](informes/07_lo_que_los_datos_no_sostienen.md) measures how much each one
+moves the published figures and what it would take to correct it.
+
 ## Limits
 
-- Only the 2026 financial year, January to July, is published. The years 2023 to 2025 come from generated data in
-  which purchases do not follow sales: their margins are not those of a real small business. The second calculation
-  still checks them, but they are not published.
-- 2026 is an incomplete year: its figures cover seven months and are not compared with a full year.
-- The second calculation ran on the project's MySQL database, which is not published. The repository includes the
-  results already calculated. Since the full general ledger stays in that database, the check cannot be repeated from
-  here.
-- EBITDA is not published: two calculations in the project define it differently and give different figures.
-- June and July bring 79.20% of the seven-month result, with a sales volume the ledger does not explain. The result
-  is before tax, because the ledger does not record corporate income tax. Inventory is only counted at year end. The
-  detail is in [Lo que los datos no sostienen](informes/07_lo_que_los_datos_no_sostienen.md).
+Two features of the books generated for the project are not those of a real small business, and the analysis is
+narrowed because of them:
+
+- in 2023 to 2025 purchases do not follow sales and the margins are not credible. The second calculation still checks
+  those years, but only 2026, January to July, is published;
+- June and July bring 79.20% of the seven-month result, with sales far above those of the earlier months. Report 07
+  also gives the January to May reading.
+
+In addition, 2026 covers seven months and is not compared with a full year. The second calculation ran on the
+project's MySQL database, which is not published. The repository includes the results already calculated, so the
+check cannot be repeated from here.
 
 ## Related repositories
 

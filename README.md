@@ -8,7 +8,7 @@ SL, es ficticia: su contabilidad se generó para el proyecto.
 
 **Resultado:** de enero a julio de 2026 la empresa vendió 1.834.612,84 € y ganó 406.707,28 € antes de impuestos, que
 son 70.085,60 € menos de lo presupuestado. Casi toda la diferencia viene de 73.690,68 € de gastos que no tenían
-presupuesto.
+presupuesto. Antes de amortizaciones, intereses e impuestos, la operación dejó 413.019,42 € de EBITDA.
 
 **Herramientas:** SQL (MySQL), Python, Power BI (DAX y Power Query), HTML y JavaScript.
 
@@ -26,14 +26,11 @@ Después se abre `http://localhost:8000` en el navegador. La versión de Power B
 
 | Vista | Pregunta que contesta | Qué muestra |
 |---|---|---|
-| Dirección | ¿Cómo va la empresa? | ventas, resultado, margen bruto y flujo de caja libre de enero a julio y su evolución mensual, y el Pareto de clientes y proveedores; en Power BI, además, el balance a 31 de julio |
+| Dirección | ¿Cómo va la empresa? | ventas, resultado, EBITDA, margen bruto y flujo de caja libre de enero a julio con su evolución mensual; el Pareto de clientes y proveedores; en Power BI, además, el balance a 31 de julio |
 | Controller | ¿Dónde se desvía del presupuesto? | puente de desviaciones por partida, coste por centro y grado de cumplimiento de objetivos |
 | Contabilidad | ¿Está bien llevado el libro diario? | veinte controles sobre el diario, con lo que detecta cada uno |
 
-A 31/07/2026, nueve de los veinte controles señalan incidencias que requieren revisión manual, entre ellas la
-reserva legal sin dotar y 2.273 números de asiento sin usar.
-
-![Vista de dirección: ventas, resultado, margen bruto y flujo de caja libre de enero a julio de 2026, y el Pareto de clientes y de proveedores](assets/direccion.png)
+![Vista de dirección: ventas, resultado, EBITDA, margen bruto y flujo de caja libre de enero a julio de 2026, con el Pareto de clientes y de proveedores](assets/direccion.png)
 
 ![Vista del controller: cumplimiento de objetivos y puente del resultado presupuestado al real](assets/controller.png)
 
@@ -97,20 +94,32 @@ El código de cada medida, con la cifra que da y los fallos que se corrigieron, 
 | [`comprobar.py`](comprobar.py), [`test_comprobar.py`](test_comprobar.py) | las comprobaciones que ejecuta GitHub en cada cambio y sus pruebas |
 | [`assets/`](assets/) | las imágenes de las tres vistas |
 
+## Lo que encuentra el análisis
+
+Son hallazgos sobre estos libros: lo que un controller o un auditor señalaría al revisarlos. A 31/07/2026, nueve de
+los veinte controles del diario señalan incidencias que requieren revisión manual:
+
+- la reserva legal está sin dotar;
+- hay 2.273 números de asiento sin usar;
+- el Impuesto sobre Sociedades nunca se ha registrado, así que el resultado es antes de impuestos;
+- las existencias solo se recuentan a fin de año, de modo que el margen bruto de los siete meses supone que el
+  stock no ha cambiado.
+
+El informe [Lo que los datos no sostienen](informes/07_lo_que_los_datos_no_sostienen.md) mide cuánto mueve cada uno
+las cifras publicadas y qué haría falta para corregirlo.
+
 ## Límites
 
-- Se publica solo el ejercicio 2026, de enero a julio. Los años de 2023 a 2025 salen de datos generados en los que las
-  compras no siguen a las ventas: sus márgenes no son los de una pyme real. El segundo cálculo los sigue comprobando,
-  pero no se publican.
-- 2026 es un ejercicio incompleto: sus cifras son de siete meses y no se comparan con un año entero.
-- El segundo cálculo se hizo sobre la base de datos MySQL del proyecto, que no se publica. El repositorio incluye los
-  resultados ya calculados. Como el libro diario completo se queda en esa base, la comprobación no se puede repetir
-  desde aquí.
-- El EBITDA no se publica: dos cálculos del proyecto lo definen de forma diferente y dan cifras distintas.
-- Junio y julio aportan el 79,20 % del resultado de los siete meses, con un volumen de ventas que el diario no
-  explica. El resultado es antes de impuestos, porque el diario no registra el Impuesto sobre Sociedades. Las
-  existencias solo se recuentan a fin de año. El detalle está en
-  [Lo que los datos no sostienen](informes/07_lo_que_los_datos_no_sostienen.md).
+Dos rasgos de la contabilidad generada para el proyecto no son los de una pyme real. El análisis se acota por ellos:
+
+- en los años de 2023 a 2025 las compras no siguen a las ventas y los márgenes no son creíbles. El segundo cálculo los
+  sigue comprobando, pero solo se publica 2026, de enero a julio;
+- junio y julio aportan el 79,20 % del resultado de los siete meses, con ventas muy por encima de las de los meses
+  anteriores. El informe 07 da también la lectura de enero a mayo.
+
+Además, 2026 es un ejercicio de siete meses y no se compara con un año entero. El segundo cálculo se hizo sobre la base
+de datos MySQL del proyecto, que no se publica. El repositorio trae los resultados ya calculados, así que la
+comprobación no se puede repetir desde aquí.
 
 ## Repositorios relacionados
 
