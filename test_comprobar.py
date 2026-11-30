@@ -76,6 +76,14 @@ class TestLasCifrasDeLaPortada(Base):
         self.cambia("README.md", "70.085,60", "70.085,06")
         self.assertTrue(self.fallos())
 
+    def test_el_ebitda_cambiado_en_el_readme(self):
+        self.cambia("README.md", "413.019,42", "413.019,24")
+        self.assertTrue(self.fallos())
+
+    def test_el_ebitda_cambia_en_los_datos_y_el_readme_ingles_no(self):
+        self.cambia("datos/d_ventas_resultado.csv", "413019.42", "413000.00")
+        self.assertTrue(any("EBITDA" in f and "README.en.md" in f for f in self.fallos()))
+
     def test_los_datos_cambian_y_el_readme_no(self):
         self.cambia("datos/d_ventas_resultado.csv", "1834612.84", "1834600.00")
         self.assertTrue(self.fallos())

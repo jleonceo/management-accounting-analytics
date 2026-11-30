@@ -1,7 +1,7 @@
 {
  "empresa": "S0",
  "corte": "2026-07-31",
- "generado_el": "2026-11-24T10:33:02",
+ "generado_el": "2026-11-30T22:35:21",
  "fuentes": {
   "plantilla_b": "familia_b_154855.json (2026-11-20 15:48)",
   "plantilla_c": "familia_c_154858.json (2026-11-20 15:48)",
@@ -42,6 +42,13 @@
    "fichero": "d_ventas_resultado.csv",
    "en_el_fichero": "406707.28",
    "en_sql": "406707.28",
+   "coincide": true
+  },
+  {
+   "cifra": "ebitda 2026",
+   "fichero": "d_ventas_resultado.csv",
+   "en_el_fichero": "413019.42",
+   "en_sql": "413019.42",
    "coincide": true
   },
   {

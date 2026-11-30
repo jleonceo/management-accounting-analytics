@@ -5,8 +5,8 @@ Tres comprobaciones, solo con la biblioteca estándar de Python:
 1. Los ficheros que lee la web (la lista FICHEROS de cuadro.js) y los que lee el modelo de
    Power BI (cada LeerCsv de sus tablas) existen en datos/ y tienen al menos una fila además
    de la cabecera.
-2. Las cifras de la portada salen de los datos: las ventas y el resultado de 2026 de
-   d_ventas_resultado.csv, y la diferencia entre el resultado presupuestado y el real de
+2. Las cifras de la portada salen de los datos: las ventas, el resultado y el EBITDA de 2026
+   de d_ventas_resultado.csv, y la diferencia entre el resultado presupuestado y el real de
    d_puente_presupuesto.csv. Tienen que aparecer, con su formato, en README.md (español)
    y en README.en.md (inglés).
 3. Los enlaces e imágenes de los README y los recursos de index.html llevan a ficheros que
@@ -87,6 +87,7 @@ def cifras_de_los_datos(raiz):
     return {
         "ventas de " + ANO: Decimal(ventas[0]["ventas"]),
         "resultado de " + ANO: Decimal(ventas[0]["resultado"]),
+        "EBITDA de " + ANO: Decimal(ventas[0]["ebitda"]),
         "resultado presupuestado menos real": Decimal(presupuestado[0]["acumulado"])
         - Decimal(real[0]["acumulado"]),
     }
