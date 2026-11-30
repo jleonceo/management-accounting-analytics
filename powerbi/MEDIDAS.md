@@ -42,6 +42,16 @@ TOTALYTD ( [Resultado real por cuenta], Calendario[Fecha] )
 
 De enero a julio da 406.707,28 €, el mismo resultado que los estados financieros.
 
+## El EBITDA
+
+```dax
+EBITDA = SUM ( d_ventas_resultado[ebitda] )
+```
+
+Lee la columna que trae `d_ventas_resultado.csv`: el resultado de explotación más la amortización del inmovilizado, con
+la definición escrita en el informe de [estados financieros](../informes/01_estados_financieros.md). De enero a julio
+da 413.019,42 €. La tarjeta de la página Dirección lo redondea al euro.
+
 ## Real frente a presupuesto sin mezclar ingresos y gastos
 
 Sumar las ventas con los gastos da una cifra sin sentido, que no es el resultado. Por eso el real y el presupuesto

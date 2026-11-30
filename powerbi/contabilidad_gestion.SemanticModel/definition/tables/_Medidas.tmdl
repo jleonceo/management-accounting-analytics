@@ -12,6 +12,12 @@ table _Medidas
 		displayFolder: Dirección
 		lineageTag: 56a902c9-1e4b-4cea-b4b9-8cd54e500552
 
+	/// Resultado de explotación más la amortización del inmovilizado (68), con la definición escrita en el informe 01.
+	measure EBITDA = SUM ( d_ventas_resultado[ebitda] )
+		formatString: #,0.00 €
+		displayFolder: Dirección
+		lineageTag: 87c4a786-ecd2-5167-b705-655ce308522b
+
 	measure 'Caja libre' = SUM ( d_flujos[caja_libre] )
 		formatString: #,0.00 €
 		displayFolder: Dirección
@@ -23,6 +29,10 @@ table _Medidas
 		displayFolder: Dirección
 
 	measure 'Resultado del periodo' = [Resultado]
+		formatString: #,0 €
+		displayFolder: Dirección
+
+	measure 'EBITDA del periodo' = [EBITDA]
 		formatString: #,0 €
 		displayFolder: Dirección
 

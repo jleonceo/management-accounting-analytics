@@ -1,4 +1,4 @@
-/// Ventas (70) y resultado (grupo 7 menos grupo 6) por año. 2026, enero a julio.
+/// Ventas (70), resultado (grupo 7 menos grupo 6) y EBITDA (resultado de explotación más amortización) por año. 2026, enero a julio.
 table d_ventas_resultado
 	lineageTag: aaa06ea6-42ac-4c21-822e-6f2e26fee56b
 
@@ -25,7 +25,13 @@ table d_ventas_resultado
 		lineageTag: 32270c5c-6928-4bac-a797-95ef51650b7c
 		sourceColumn: resultado
 
+	column ebitda
+		dataType: decimal
+		formatString: #,0.00 €
+		lineageTag: bd827688-2f40-5dd2-af3c-769a9d8be306
+		sourceColumn: ebitda
+
 	partition d_ventas_resultado = m
 		mode: import
-		source = Table.TransformColumnTypes(LeerCsv("d_ventas_resultado.csv"), {{"ano", Int64.Type}, {"completo", type logical}, {"ventas", Currency.Type}, {"resultado", Currency.Type}}, "en-US")
+		source = Table.TransformColumnTypes(LeerCsv("d_ventas_resultado.csv"), {{"ano", Int64.Type}, {"completo", type logical}, {"ventas", Currency.Type}, {"resultado", Currency.Type}, {"ebitda", Currency.Type}}, "en-US")
 
