@@ -31,6 +31,9 @@ main { padding: 16px 24px 32px; max-width: 1100px; }
 .cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 18px; }
 .cifra { border: 1px solid #e1e0d9; border-radius: 2px; padding: 8px 12px; }
 .cifra p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cifras.cinco { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cifras.cinco .numero { font-size: 24px; }
+.cifras.cinco .contexto { white-space: normal; }
 .cifra .numero { font-size: 28px; font-weight: 700; line-height: 1.2; }
 .cifra .etiqueta { font-size: 13px; }
 .cifra .contexto { font-size: 13px; color: #52514e; }
@@ -81,10 +84,10 @@ td.aviso { font-weight: 700; }
 
 @media (max-width: 1000px) {
   .graficos { grid-template-columns: 1fr; }
-  .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cifras, .cifras.cinco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
   .barra, .filtros, main { padding-left: 16px; padding-right: 16px; }
-  .cifras { grid-template-columns: 1fr; }
+  .cifras, .cifras.cinco { grid-template-columns: 1fr; }
   .ficticia { margin-left: 0; }
 }

@@ -249,6 +249,8 @@ function dibujarDireccion() {
       valor: v.ventas, tip: "Ventas de mercaderías de enero a julio de " + a + ": " + eur(v.ventas) + ". Haber menos debe de las cuentas de ventas." },
     { numero: eur(v.resultado), etiqueta: "Resultado", contexto: "de enero a julio de " + a + ", antes de impuestos",
       valor: v.resultado, tip: "Resultado de enero a julio de " + a + ": " + eur(v.resultado) + ". Ingresos menos gastos; el diario no registra el impuesto sobre beneficios." },
+    { numero: eur(v.ebitda), etiqueta: "EBITDA", contexto: "de enero a julio de " + a,
+      valor: v.ebitda, tip: "EBITDA de enero a julio de " + a + ": " + eur(v.ebitda) + ". Resultado de explotación más la amortización del inmovilizado." },
     { numero: pct(mg.margen_bruto_pct), etiqueta: "Margen bruto", contexto: "de enero a julio de " + a,
       valor: mg.margen_bruto_pct, tip: "Margen bruto de enero a julio de " + a + ": " + pct(mg.margen_bruto_pct, 2) + ". Ventas menos compras y variación de existencias, sobre las ventas." },
     { numero: eur(fl.caja_libre), etiqueta: "Flujo de caja libre", contexto: "de enero a julio de " + a,
@@ -256,7 +258,8 @@ function dibujarDireccion() {
   ]);
   document.getElementById("dir-texto").textContent =
     "De enero a julio de " + a + " la empresa vendió " + eur(v.ventas) + " con un margen bruto del " + pct(mg.margen_bruto_pct) +
-    ". El resultado antes de impuestos fue de " + eur(v.resultado) + ", el " + pct(rt.margen_neto_pct) + " de las ventas.";
+    ". El resultado antes de impuestos fue de " + eur(v.resultado) + ", el " + pct(rt.margen_neto_pct) + " de las ventas. " +
+    "Antes de amortizaciones, intereses e impuestos, la operación dejó " + eur(v.ebitda) + " de EBITDA.";
 
   const meses = D.d_margen_bruto_mensual.filter(f => f.mes.startsWith(a + "-"));
   const fig1 = document.getElementById("dir-g1");
@@ -286,6 +289,7 @@ function dibujarDireccion() {
     { nombre: "Resultado (€)", num: true, valor: () => num(v.resultado) },
     { nombre: "Margen bruto (%)", num: true, valor: () => num(mg.margen_bruto_pct, 1) },
     { nombre: "Margen de explotación (%)", num: true, valor: () => num(mg.margen_explotacion_pct, 1) },
+    { nombre: "EBITDA (€)", num: true, valor: () => num(v.ebitda) },
     { nombre: "Punto muerto (€ de ventas)", num: true, valor: () => pm ? num(pm.punto_muerto) : "" },
     { nombre: "Flujo de caja libre (€)", num: true, valor: () => num(fl.caja_libre) },
     { nombre: "Rentabilidad del capital (%)", num: true, valor: () => num(rt.roe_pct, 1) },
@@ -293,6 +297,7 @@ function dibujarDireccion() {
   const conc = D.d_pareto_terceros.filter(f => f.lado === "clientes");
   det.append(el("p", { class: "nota" },
     "Solo se publica " + a + ": las series de 2023 a 2025 salen de un dato generado en el que las compras no siguen a las ventas, y sus márgenes no son los de una pyme real. " +
+    "El EBITDA es el resultado de explotación más la amortización del inmovilizado: deja fuera los intereses y el impuesto. " +
     "El punto muerto es lo que hay que vender para no perder. La rentabilidad del capital es el resultado sobre el patrimonio medio, sin anualizar, y no se ha comprobado por otra vía. " +
     "En los doce meses hasta julio de " + a + ", el primer cliente reúne el " + pct(conc[0].peso_pct) + " de lo facturado y los cinco primeros, el " + pct(conc[4].peso_acumulado_pct) + "."));
 }
